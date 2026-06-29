@@ -17,7 +17,7 @@ export default function Login() {
     try {
       const response = await API.post('/auth/login', { username, password });
       const { token, user } = response.data;
-      
+
       localStorage.setItem('token', token);
       localStorage.setItem('user', JSON.stringify(user));
 
@@ -26,7 +26,7 @@ export default function Login() {
       } else {
         navigate('/dashboard');
       }
-      
+
       // Force page refresh to update navbar
       window.location.reload();
     } catch (err) {
@@ -102,14 +102,7 @@ export default function Login() {
             </button>
           </form>
 
-          <div className="px-5 pb-5">
-            <div className="flex gap-2 p-3 bg-slate-50 border border-slate-200 rounded-lg text-[10px] text-slate-600 leading-relaxed font-sans font-medium">
-              <Info className="h-4 w-4 text-blue-650 shrink-0 mt-0.5" />
-              <p>
-                <strong>Bantuan Kredensial:</strong> Pengguna demo dapat login menggunakan username <code>admin</code> (password <code>admin123</code>). Untuk mahasiswa baru, gunakan NIM dan Password unik yang didapatkan setelah Verifikasi Daftar Ulang.
-              </p>
-            </div>
-          </div>
+
         </div>
 
         {/* Kolom Kanan: Pengumuman Resmi */}
